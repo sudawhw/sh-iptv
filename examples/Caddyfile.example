@@ -1,0 +1,12 @@
+# 假设路由器将外网 28096 端口映射到本机 16666 端口
+# 同时监听 16666（承接外网映射）与 28096（配合内网 AdGuardHome DNS 重写实现局域网同端口直连）
+tv.example.com:16666, tv.example.com:28096 {
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+		resolvers 223.5.5.5 1.1.1.1
+	}
+	reverse_proxy 127.0.0.1:5141 {
+		# 禁用直播流缓冲，保障 FCC 秒开与低延迟
+		flush_interval -1
+	}
+}
